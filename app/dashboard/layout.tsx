@@ -25,14 +25,15 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   return (
-  <div style={{ display: 'flex', minHeight: '100vh', background: '#09090F' }}>
-    <Sidebar profile={profile as Profile} />
+  <div className="dashboard-shell" style={{ display: 'flex', minHeight: '100vh', background: '#09090F' }}>
+    <div className="dashboard-sidebar">
+      <Sidebar profile={profile as Profile} />
+    </div>
     <main
+      className="dashboard-main"
       style={{
-        marginLeft: 220,
         flex: 1,
-        width: 'calc(100vw - 220px)',
-        padding: '32px',
+        padding: '40px 40px 48px',
         minHeight: '100vh',
       }}
     >

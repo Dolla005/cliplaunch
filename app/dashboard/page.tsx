@@ -31,12 +31,12 @@ export default async function DashboardPage() {
   const totalViews = clips.reduce((s, c) => s + c.total_views, 0)
 
   // Check if user has ever reviewed (for the review-first gate indicator)
-  const hasReviewed = reviewsCount > 0
+  const hasReviewed = reviewsCount >= 3
 
   return (
-    <div className="w-full flex-1 p-7">
+    <div className="w-full flex-1 p-8">
       {/* Header */}
-      <div className="mb-7">
+      <div className="mb-8">
         <h1 className="text-[22px] font-bold tracking-tight">Good to see you, {profile.display_name}</h1>
         <p className="text-[#9896B8] text-sm mt-1">{getTierLabel(profile.reputation_tier)} · {profile.lp_balance.toLocaleString()} LP available</p>
       </div>
@@ -47,7 +47,7 @@ export default async function DashboardPage() {
           <AlertCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-amber-400">Complete a review before submitting</p>
-            <p className="text-xs text-[#9896B8] mt-0.5">You need to review at least one clip before you can submit your own. <Link href="/dashboard/queue" className="text-[#A78BFA] hover:underline no-underline">Go to queue →</Link></p>
+            <p className="text-xs text-[#9896B8] mt-0.5">You need to review at least 3 clips before you can submit your own. <Link href="/dashboard/queue" className="text-[#A78BFA] hover:underline no-underline">Go to queue →</Link></p>
           </div>
         </div>
       )}
@@ -60,7 +60,7 @@ export default async function DashboardPage() {
           { label:'Reviews Done',  value:reviewsCount.toLocaleString(), sub:`+${reviewsCount * 10} LP earned`, icon:CheckSquare, color:'text-emerald-400', iconBg:'bg-[rgba(16,185,129,0.1)]' },
           { label:'Streak',        value:`${profile.streak_days}d`, sub:profile.streak_days >= 7 ? 'On fire!' : 'Review daily', icon:TrendingUp, color:profile.streak_days >= 7 ? 'text-amber-400' : 'text-[#EEEDF8]', iconBg:'bg-[rgba(255,255,255,0.06)]' },
         ].map(m => (
-          <div key={m.label} className="bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-4 hover:border-[rgba(124,58,237,0.18)] transition-colors">
+          <div key={m.label} className="bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-5 hover:border-[rgba(124,58,237,0.18)] transition-colors">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[11px] font-medium text-[#5C5A78] uppercase tracking-wider">{m.label}</p>
               <div className={`w-7 h-7 rounded-lg ${m.iconBg} flex items-center justify-center`}>
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
       {/* Two-column grid */}
       <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-6">
         {/* Recent Clips */}
-        <div className="lg:col-span-2 bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-5">
+        <div className="lg:col-span-2 bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold">Recent Clips</h2>
             <Link href="/dashboard/clips" className="text-[11px] text-[#7C3AED] hover:text-[#A78BFA] transition-colors no-underline flex items-center gap-1">
@@ -109,7 +109,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Pending Tasks */}
-        <div className="bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-5">
+        <div className="bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold">Review Tasks</h2>
             <Link href="/dashboard/queue" className="text-[11px] text-[#7C3AED] hover:text-[#A78BFA] no-underline flex items-center gap-1">

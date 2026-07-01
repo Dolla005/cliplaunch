@@ -18,8 +18,8 @@ export default async function ClipsPage() {
   const totalViews = all.reduce((s, c) => s + c.total_views, 0)
 
   return (
-    <div className="w-full p-7">
-      <div className="flex items-center justify-between mb-7">
+    <div className="w-full p-8">
+      <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-[22px] font-bold tracking-tight">My Clips</h1>
           <p className="text-[#9896B8] text-sm mt-1">{all.length} clips · {formatViews(totalViews)} total views</p>
@@ -41,27 +41,27 @@ export default async function ClipsPage() {
             <thead>
               <tr className="border-b border-[rgba(255,255,255,0.055)]">
                 {['Clip', 'Platform', 'Views', 'Status', 'Submitted', 'LP Spent'].map(h => (
-                  <th key={h} className="text-left text-[10px] font-semibold text-[#5C5A78] uppercase tracking-wider px-5 py-3">{h}</th>
+                  <th key={h} className="text-left text-[10px] font-semibold text-[#5C5A78] uppercase tracking-wider px-6 py-3.5">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {all.map(clip => (
                 <tr key={clip.id} className="border-b border-[rgba(255,255,255,0.04)] last:border-0 hover:bg-[rgba(255,255,255,0.015)] transition-colors">
-                  <td className="px-5 py-3.5">
+                  <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[rgba(124,58,237,0.5)] shrink-0" />
                       <div className="min-w-0">
-                        <div className="w-full p-7"></div>
+                        <p className="text-[13px] font-medium truncate">{clip.title ?? clip.url}</p>
                         <p className="text-[11px] text-[#5C5A78]">{clip.category}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 text-[13px] text-[#9896B8]">{getPlatformLabel(clip.platform)}</td>
-                  <td className="px-5 py-3.5 text-[13px] font-medium">{formatViews(clip.total_views)}</td>
-                  <td className="px-5 py-3.5"><StatusBadge status={clip.status} /></td>
-                  <td className="px-5 py-3.5 text-[11px] text-[#5C5A78]">{timeAgo(clip.created_at)}</td>
-                  <td className="px-5 py-3.5 text-[11px] text-violet-300 font-medium">-{clip.lp_cost} LP</td>
+                  <td className="px-6 py-4 text-[13px] text-[#9896B8]">{getPlatformLabel(clip.platform)}</td>
+                  <td className="px-6 py-4 text-[13px] font-medium">{formatViews(clip.total_views)}</td>
+                  <td className="px-6 py-4"><StatusBadge status={clip.status} /></td>
+                  <td className="px-6 py-4 text-[11px] text-[#5C5A78]">{timeAgo(clip.created_at)}</td>
+                  <td className="px-6 py-4 text-[11px] text-violet-300 font-medium">-{clip.lp_cost} LP</td>
                 </tr>
               ))}
             </tbody>

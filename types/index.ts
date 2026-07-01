@@ -138,7 +138,7 @@ export const LP_COSTS = {
 } as const
 
 export const LP_REWARDS = {
-  SIGNUP_BONUS: 50,
+  SIGNUP_BONUS: 30,
   REVIEW_APPROVED: 10,
   STREAK_BONUS: 5,                 // per 7-day streak milestone
 } as const

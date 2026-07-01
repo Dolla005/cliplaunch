@@ -16,7 +16,7 @@ export default function VerifyPage() {
           <h1 className="text-xl font-bold mb-2">Check your email</h1>
           <p className="text-[#9896B8] text-sm leading-relaxed mb-6">
             We sent a verification link to your email. Click it to activate your account and claim your{' '}
-            <span className="text-emerald-400 font-semibold">50 free Launch Points</span>.
+            <span className="text-emerald-400 font-semibold">30 free Launch Points</span>.
           </p>
           <div className="bg-[rgba(124,58,237,0.06)] border border-[rgba(124,58,237,0.15)] rounded-xl p-3 mb-6 text-xs text-[#9896B8]">
             Didn&apos;t receive it? Check your spam folder, or{' '}

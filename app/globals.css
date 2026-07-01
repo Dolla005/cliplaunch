@@ -38,6 +38,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* ── Scrollbar ────────────────────────────────────── */
@@ -136,6 +137,21 @@ body {
   border-left-color: #6366F1;
 }
 
+/* ── Dashboard aside (responsive) ───────────────── */
+.dashboard-aside {
+  position: sticky;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 220px;
+  min-height: 100vh;
+  background: var(--color-cl-surface);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
 /* ── Form inputs ──────────────────────────────────── */
 .cl-input {
   width: 100%;
@@ -152,6 +168,84 @@ body {
 .cl-input:focus {
   border-color: rgba(99,102,241,0.5);
   box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+/* ── Responsive helpers ─────────────────────────── */
+@media (max-width: 900px) {
+  .dashboard-shell { display: block !important; }
+  .dashboard-sidebar {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  }
+  .dashboard-aside {
+    position: static !important;
+    width: 100% !important;
+    min-height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  }
+  .dashboard-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 24px 20px 32px !important;
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-nav {
+    height: auto !important;
+    padding: 14px 16px !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+  .landing-nav-links {
+    display: none !important;
+  }
+  .landing-nav-actions {
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+  .hero-stats-grid,
+  .process-grid,
+  .features-grid,
+  .levels-grid,
+  .testimonials-grid,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .economy-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .hero-section {
+    padding-top: 110px !important;
+    padding-bottom: 56px !important;
+  }
+  .section-block {
+    padding: 64px 16px !important;
+  }
+  .cta-card {
+    padding: 40px 20px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-nav-actions {
+    justify-content: space-between !important;
+  }
+  .landing-nav-actions .btn-primary {
+    display: none !important;
+  }
+  .section-block {
+    padding: 56px 14px !important;
+  }
+  .hero-section {
+    padding-top: 96px !important;
+  }
 }
 
 /* ── Buttons ──────────────────────────────────────── */

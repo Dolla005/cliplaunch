@@ -45,8 +45,8 @@ export default function QueuePage() {
   const pending = assignments.filter(a => !completedIds.has(a.id))
 
   return (
-    <div className="w-full p-7">
-      <div className="flex items-center justify-between mb-7">
+    <div className="w-full p-8">
+      <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-[22px] font-bold tracking-tight">Review Queue</h1>
           <p className="text-[#9896B8] text-sm mt-1">Watch clips and submit proof to earn Launch Points.</p>

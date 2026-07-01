@@ -18,7 +18,7 @@ export default function Sidebar({ profile }: { profile: Profile }) {
   const path = usePathname()
 
   return (
-    <aside style={{ position:'fixed', top:0, left:0, bottom:0, width:220, background:'#0F0F18', borderRight:'1px solid rgba(255,255,255,0.07)', display:'flex', flexDirection:'column', zIndex:50 }}>
+    <aside className="dashboard-aside">
       {/* Logo */}
       <div style={{ padding:'20px 20px 16px', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>
         <Link href="/" style={{ display:'flex', alignItems:'center', gap:10, textDecoration:'none' }}>

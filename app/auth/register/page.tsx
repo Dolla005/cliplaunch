@@ -34,7 +34,7 @@ export default function RegisterPage() {
         <div style={{ background: '#0F0F18', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.18)', borderRadius: 10, padding: '10px 14px', marginBottom: 22 }}>
             <CheckCircle2 size={15} color="#6EE7B7" style={{ flexShrink: 0 }} />
-            <p style={{ fontSize: 13, color: '#6EE7B7', fontWeight: 500 }}>50 Launch Points free on signup</p>
+            <p style={{ fontSize: 13, color: '#6EE7B7', fontWeight: 500 }}>30 Launch Points free on signup</p>
           </div>
           <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 6 }}>Create your account</h1>
           <p style={{ fontSize: 14, color: '#8886A8', marginBottom: 24 }}>Start growing your audience today</p>
@@ -47,7 +47,7 @@ export default function RegisterPage() {
             ))}
             {error && <div style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: '#FCA5A5' }}>{error}</div>}
             <button className="btn-primary" type="submit" disabled={loading} style={{ marginTop: 4, width: '100%' }}>
-              {loading ? 'Creating account...' : 'Create account — Get 50 LP'}
+              {loading ? 'Creating account...' : 'Create account — Get 30 LP'}
             </button>
           </form>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0' }}>

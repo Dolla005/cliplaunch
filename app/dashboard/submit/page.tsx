@@ -47,7 +47,7 @@ export default function SubmitClipPage() {
     check()
   }, [])
 
-  const canSubmit = (reviewCount ?? 0) > 0
+  const canSubmit = (reviewCount ?? 0) >= 3
   const hasLP = (lpBalance ?? 0) >= LP_COSTS.CLIP_SUBMISSION
 
   async function handleSubmit(e: React.FormEvent) {
@@ -84,8 +84,8 @@ export default function SubmitClipPage() {
   }
 
   return (
-    <div className="w-full p-7">
-      <div className="mb-7">
+    <div className="w-full p-8">
+      <div className="mb-8">
         <h1 className="text-[22px] font-bold tracking-tight">Submit a Clip</h1>
         <p className="text-[#9896B8] text-sm mt-1">Add your clip to the community review queue.</p>
       </div>
@@ -104,7 +104,7 @@ export default function SubmitClipPage() {
             <div>
               <h2 className="font-semibold text-sm mb-1">Complete a review first</h2>
               <p className="text-[13px] text-[#9896B8] leading-relaxed">
-                To keep the ClipLaunch community balanced, you must review at least one clip before you can submit your own. This ensures every creator contributes before receiving support.
+                To keep the ClipLaunch community balanced, you must review at least 3 clips before you can submit your own. This ensures every creator contributes before receiving support.
               </p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function SubmitClipPage() {
               <div className="text-[#5C5A78] text-xl font-light">→</div>
               <div className="flex-1 p-3.5 rounded-xl bg-[#111120] border border-[rgba(255,255,255,0.06)]">
                 <p className="text-xs text-[#5C5A78] mb-0.5">Required</p>
-                <p className="text-lg font-bold text-[#EEEDF8]">1 review</p>
+                <p className="text-lg font-bold text-[#EEEDF8]">3 reviews</p>
               </div>
             </div>
             <Link href="/dashboard/queue">

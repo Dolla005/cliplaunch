@@ -40,8 +40,8 @@ export async function middleware(request: NextRequest) {
 
   // Auth routes — redirect to dashboard if already logged in
   if (pathname.startsWith('/auth') && user) {
-    // Allow /auth/callback to pass through
-    if (!pathname.startsWith('/auth/callback')) {
+    // Allow /auth/callback and /auth/signout to pass through
+    if (pathname !== '/auth/signout' && !pathname.startsWith('/auth/callback')) {
       const url = request.nextUrl.clone()
       url.pathname = '/dashboard'
       return NextResponse.redirect(url)

@@ -15,7 +15,7 @@ export default function Home() {
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         background: 'rgba(9,9,15,0.9)', backdropFilter: 'blur(16px)',
       }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="landing-nav" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
             <div style={{ width: 30, height: 30, borderRadius: 8, background: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 14px rgba(99,102,241,0.5)' }}>
               <Zap size={14} color="#fff" />
@@ -23,7 +23,7 @@ export default function Home() {
             <span style={{ fontWeight: 700, fontSize: 15, color: '#F0EFFB', letterSpacing: '-0.01em' }}>ClipLaunch</span>
           </Link>
 
-          <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+          <div className="landing-nav-links" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
             {[['#how','How It Works'],['#features','Features'],['#levels','Levels'],['#faq','FAQ']].map(([h,l]) => (
               <a key={h} href={h} style={{ color: '#8886A8', fontSize: 14, textDecoration: 'none', transition: 'color .15s' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#F0EFFB')}
@@ -31,7 +31,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div className="landing-nav-actions" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <Link href="/auth/login" style={{ padding: '0 16px', height: 36, display: 'flex', alignItems: 'center', fontSize: 14, color: '#8886A8', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 9, textDecoration: 'none', fontWeight: 500 }}>
               Sign in
             </Link>
@@ -43,7 +43,7 @@ export default function Home() {
       </nav>
 
       {/* ── HERO ─────────────────────────────────────── */}
-      <section style={{ position: 'relative', paddingTop: 140, paddingBottom: 80, textAlign: 'center', overflow: 'hidden' }}>
+      <section className="hero-section" style={{ position: 'relative', paddingTop: 140, paddingBottom: 80, textAlign: 'center', overflow: 'hidden' }}>
         {/* Background orbs */}
         <div style={{ position: 'absolute', top: -100, left: '50%', transform: 'translateX(-50%)', width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: 200, left: '15%', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
@@ -75,7 +75,7 @@ export default function Home() {
           </div>
 
           {/* Stats bar */}
-          <div style={{ marginTop: 56, display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, overflow: 'hidden', maxWidth: 540, marginLeft: 'auto', marginRight: 'auto' }}>
+          <div className="hero-stats-grid" style={{ marginTop: 56, display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, overflow: 'hidden', maxWidth: 540, marginLeft: 'auto', marginRight: 'auto' }}>
             {[['120K','Clips Submitted'],['58K','Active Creators'],['3.2M','LP Earned']].map(([n,l],i) => (
               <div key={l} style={{ background: '#0F0F18', padding: '20px 16px', textAlign: 'center', borderRight: i < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none' }}>
                 <div style={{ fontSize: 26, fontWeight: 800, color: '#818CF8', letterSpacing: '-0.02em' }}>{n}</div>
@@ -87,19 +87,19 @@ export default function Home() {
       </section>
 
       {/* ── HOW IT WORKS ─────────────────────────────── */}
-      <section id="how" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
+      <section id="how" className="section-block" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <span className="section-label">Process</span>
           <h2 style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 12 }}>How ClipLaunch works</h2>
           <p style={{ fontSize: 15, color: '#8886A8', maxWidth: 420, margin: '0 auto' }}>A self-sustaining creator economy. Give first, then receive.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 18, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.07)' }}>
+        <div className="process-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 18, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.07)' }}>
           {[
             { n:'01', t:'Find a clip',            d:'Browse the queue and pick a clip from TikTok, Instagram Reels, YouTube Shorts, or Facebook.' },
             { n:'02', t:'Watch & submit proof',   d:'Watch the full video then upload a private screenshot or recording as proof. Other creators never see it.' },
             { n:'03', t:'Earn 10 LP',             d:'Once an admin approves your proof, 10 Launch Points are added to your account automatically.' },
-            { n:'04', t:'Post your own clip',     d:'Spend 10 LP to add your clip to the queue. You must have reviewed at least one clip first.' },
+            { n:'04', t:'Post your own clip',     d:'Spend 10 LP to add your clip to the queue. You must have reviewed at least 3 clips first.' },
             { n:'05', t:'Get real views',         d:'58K+ real creators watch and engage with your content — not bots, not fake engagement.' },
             { n:'06', t:'Repeat & level up',      d:'The more you contribute, the higher your reputation tier, unlocking priority queues and more slots.' },
           ].map(s => (
@@ -115,8 +115,8 @@ export default function Home() {
       </section>
 
       {/* ── LP ECONOMY ───────────────────────────────── */}
-      <section style={{ padding: '80px 24px' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }}>
+      <section className="section-block" style={{ padding: '80px 24px' }}>
+        <div className="economy-grid" style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }}>
           <div>
             <span className="section-label">Economy</span>
             <h2 style={{ fontSize: 'clamp(26px,3.5vw,38px)', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 16 }}>The Launch Point economy</h2>
@@ -127,10 +127,10 @@ export default function Home() {
               <Lock size={16} color="#818CF8" style={{ marginTop: 2, flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: '#A5B4FC', marginBottom: 4 }}>Review first, then submit</div>
-                <div style={{ fontSize: 13, color: '#8886A8', lineHeight: 1.6 }}>You must complete at least one clip review before you can submit your own. This keeps the community balanced.</div>
+                <div style={{ fontSize: 13, color: '#8886A8', lineHeight: 1.6 }}>You must complete at least 3 clip reviews before you can submit your own. This keeps the community balanced.</div>
               </div>
             </div>
-            {[['Create account','Free on signup','+50 LP','#10B981'],['Watch a clip','Submit proof privately','+10 LP','#6366F1'],['Post your clip','Spend LP to enter queue','−10 LP','#818CF8']].map(([a,b,c,col]) => (
+            {[['Create account','Free on signup','+30 LP','#10B981'],['Watch a clip','Submit proof privately','+10 LP','#6366F1'],['Post your clip','Spend LP to enter queue','−10 LP','#818CF8']].map(([a,b,c,col]) => (
               <div key={a} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600 }}>{a}</div>
@@ -143,7 +143,7 @@ export default function Home() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {[
-              { step: 1, bg: '#10B981', title: 'Join',    desc: 'Get 50 LP free on signup — no card required' },
+              { step: 1, bg: '#10B981', title: 'Join',    desc: 'Get 30 LP free on signup — no card required' },
               { step: 2, bg: '#6366F1', title: 'Review',  desc: 'Watch a clip, submit proof privately, earn +10 LP' },
               { step: 3, bg: '#818CF8', title: 'Submit',  desc: 'Spend 10 LP to add your clip to the community queue' },
               { step: 4, bg: '#F59E0B', title: 'Grow',    desc: 'Community watches your clip. Repeat the cycle.' },
@@ -164,7 +164,7 @@ export default function Home() {
       </section>
 
       {/* ── FEATURES ─────────────────────────────────── */}
-      <section id="features" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
+      <section id="features" className="section-block" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <span className="section-label">Platform</span>
           <h2 style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 800, letterSpacing: '-0.03em' }}>Everything you need to grow</h2>
@@ -195,13 +195,13 @@ export default function Home() {
       </section>
 
       {/* ── REPUTATION ───────────────────────────────── */}
-      <section id="levels" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
+      <section id="levels" className="section-block" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <span className="section-label">Levels</span>
           <h2 style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 12 }}>Reputation system</h2>
           <p style={{ fontSize: 15, color: '#8886A8' }}>The more you contribute, the more you unlock.</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
+        <div className="levels-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
           {[
             { tier:'Bronze',  range:'0–100 LP',    col:'#B45309', border:'rgba(180,83,9,0.2)',    perks:['Standard queue','1 active slot','Community badge'] },
             { tier:'Silver',  range:'101–500 LP',  col:'#94A3B8', border:'rgba(148,163,184,0.2)',perks:['Faster queue','2 active slots','Silver badge','Priority support'] },
@@ -229,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* ── TESTIMONIALS ─────────────────────────────── */}
-      <section style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
+      <section className="section-block" style={{ padding: '80px 24px', maxWidth: 1100, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <span className="section-label">Community</span>
           <h2 style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 800, letterSpacing: '-0.03em' }}>Loved by creators</h2>
@@ -260,7 +260,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────── */}
-      <section id="faq" style={{ padding: '80px 24px', maxWidth: 680, margin: '0 auto' }}>
+      <section id="faq" className="section-block" style={{ padding: '80px 24px', maxWidth: 680, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <span className="section-label">FAQ</span>
           <h2 style={{ fontSize: 'clamp(28px,4vw,40px)', fontWeight: 800, letterSpacing: '-0.03em' }}>Common questions</h2>
@@ -268,7 +268,7 @@ export default function Home() {
         <div>
           {[
             { q:'What are Launch Points?', a:'Launch Points (LP) are the currency of ClipLaunch. You earn them by reviewing clips and spend them to submit your own. All free — no money involved.' },
-            { q:'Do I need to review before I can submit?', a:'Yes. You must complete at least one approved clip review before you can submit your own clip. This keeps the economy balanced and ensures everyone contributes.' },
+            { q:'Do I need to review before I can submit?', a:'Yes. You must complete at least 3 approved clip reviews before you can submit your own clip. This keeps the economy balanced and ensures everyone contributes.' },
             { q:'How is proof submitted?', a:'After watching a clip, upload a screenshot or short screen recording showing you watched it. Proofs are reviewed privately — other creators never see them.' },
             { q:'How many clips can I run at once?', a:'It depends on your reputation tier. Bronze: 1 slot, Silver: 2, Gold: 3, Diamond: 5. Earn more LP to level up and unlock more slots.' },
             { q:'How does ClipLaunch prevent cheating?', a:'You are never assigned your own clip and cannot review the same clip twice. Duplicate proof uploads are detected automatically. Suspicious activity flags accounts for admin review.' },
@@ -287,12 +287,12 @@ export default function Home() {
 
       {/* ── CTA ──────────────────────────────────────── */}
       <section style={{ padding: '80px 24px' }}>
-        <div style={{ maxWidth: 680, margin: '0 auto', background: 'linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(79,70,229,0.05) 100%)', border: '1px solid rgba(99,102,241,0.22)', borderRadius: 24, padding: '60px 40px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+        <div className="cta-card" style={{ maxWidth: 680, margin: '0 auto', background: 'linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(79,70,229,0.05) 100%)', border: '1px solid rgba(99,102,241,0.22)', borderRadius: 24, padding: '60px 40px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
           <div style={{ position: 'relative' }}>
             <span className="section-label">Get started</span>
             <h2 style={{ fontSize: 'clamp(24px,3.5vw,36px)', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 12 }}>Ready to launch your clips?</h2>
-            <p style={{ fontSize: 15, color: '#8886A8', marginBottom: 32 }}>Join 58K+ creators. Start with 50 free Launch Points. No card needed.</p>
+            <p style={{ fontSize: 15, color: '#8886A8', marginBottom: 32 }}>Join 58K+ creators. Start with 30 free Launch Points. No card needed.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/auth/register" className="btn-primary lg">
                 Create free account <ArrowRight size={16} />
@@ -308,7 +308,7 @@ export default function Home() {
       {/* ── FOOTER ───────────────────────────────────── */}
       <footer style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '48px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40, marginBottom: 40 }}>
+          <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40, marginBottom: 40 }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <div style={{ width: 26, height: 26, borderRadius: 7, background: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

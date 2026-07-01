@@ -31,9 +31,9 @@ export async function POST(request: NextRequest) {
       .eq('reviewer_id', user.id)
       .eq('status', 'approved')
 
-    if ((reviewCount ?? 0) < 1) {
+    if ((reviewCount ?? 0) < 3) {
       return NextResponse.json(
-        { error: 'You must complete at least one approved clip review before you can submit your own clip.' },
+        { error: 'You must complete at least 3 approved clip reviews before you can submit your own clip.' },
         { status: 403 }
       )
     }

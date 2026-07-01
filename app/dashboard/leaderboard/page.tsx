@@ -30,8 +30,8 @@ export default function LeaderboardPage() {
   const board = BOARDS.find(b => b.value === type)!
 
   return (
-    <div className="w-full p-7">
-      <div className="mb-7">
+    <div className="w-full p-8">
+      <div className="mb-8">
         <h1 className="text-[22px] font-bold tracking-tight">Leaderboard</h1>
         <p className="text-[#9896B8] text-sm mt-1">Top creators in the ClipLaunch community.</p>
       </div>
