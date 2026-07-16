@@ -49,7 +49,7 @@ export default function QueuePage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-[22px] font-bold tracking-tight">Review Queue</h1>
-          <p className="text-[#9896B8] text-sm mt-1">Watch clips and submit proof to earn Launch Points.</p>
+          <p className="text-[#9CA3AF] text-sm mt-1">Watch clips and submit proof to earn Launch Points.</p>
         </div>
         <Button variant="ghost" size="sm" onClick={() => { setMessage(''); fetchAssignments() }} loading={assigning}>
           <RefreshCw className="h-3.5 w-3.5" /> Refresh
@@ -63,7 +63,7 @@ export default function QueuePage() {
             <Zap className="h-4 w-4 text-emerald-400" />
             <p className="text-[13px] font-medium text-emerald-400">{pending.length} clip{pending.length > 1 ? 's' : ''} assigned — complete all for <span className="font-bold">+{pending.length * 10} LP</span></p>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#5C5A78]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#525252]">
             <Clock className="h-3 w-3" /> Expires in 24h
           </div>
         </div>
@@ -71,15 +71,15 @@ export default function QueuePage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-7 h-7 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+          <div className="w-7 h-7 border-2 border-[#0891B2] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : assignments.length === 0 ? (
-        <div className="text-center py-20 bg-[#0D0D18] border border-[rgba(255,255,255,0.055)] rounded-2xl">
-          <div className="w-12 h-12 rounded-2xl bg-[rgba(124,58,237,0.1)] border border-[rgba(124,58,237,0.18)] flex items-center justify-center mx-auto mb-4">
-            <CheckCircle2 className="h-6 w-6 text-[#7C3AED]" />
+        <div className="text-center py-20 bg-[#0A0A0A] border border-[rgba(255,255,255,0.055)] rounded-2xl">
+          <div className="w-12 h-12 rounded-2xl bg-[rgba(6,182,212,0.1)] border border-[rgba(6,182,212,0.18)] flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="h-6 w-6 text-[#0891B2]" />
           </div>
           <h3 className="font-semibold mb-2 text-sm">No clips in queue</h3>
-          <p className="text-[13px] text-[#5C5A78] mb-5 max-w-[260px] mx-auto">{message || 'Check back soon — new clips are added by the community regularly.'}</p>
+          <p className="text-[13px] text-[#525252] mb-5 max-w-[260px] mx-auto">{message || 'Check back soon — new clips are added by the community regularly.'}</p>
           <Button variant="outline" size="sm" onClick={fetchAssignments} loading={assigning}>Check again</Button>
         </div>
       ) : (
@@ -88,21 +88,21 @@ export default function QueuePage() {
             const done = completedIds.has(assignment.id)
             const uploading = uploadingId === assignment.id
             return (
-              <div key={assignment.id} className={['rounded-2xl border transition-all', done ? 'bg-[#0D0D18] border-[rgba(16,185,129,0.2)] opacity-60' : 'bg-[#0D0D18] border-[rgba(255,255,255,0.055)]'].join(' ')}>
+              <div key={assignment.id} className={['rounded-2xl border transition-all', done ? 'bg-[#0A0A0A] border-[rgba(16,185,129,0.2)] opacity-60' : 'bg-[#0A0A0A] border-[rgba(255,255,255,0.055)]'].join(' ')}>
                 {/* Header */}
                 <div className="px-5 py-4 flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-semibold text-[#5C5A78] uppercase tracking-wider">{getPlatformLabel(assignment.clips.platform)}</span>
-                      <span className="text-[#5C5A78]">·</span>
-                      <span className="text-[10px] text-[#5C5A78]">{assignment.clips.category}</span>
+                      <span className="text-[10px] font-semibold text-[#525252] uppercase tracking-wider">{getPlatformLabel(assignment.clips.platform)}</span>
+                      <span className="text-[#525252]">·</span>
+                      <span className="text-[10px] text-[#525252]">{assignment.clips.category}</span>
                     </div>
                     <h3 className="text-[13px] font-semibold truncate">{assignment.clips.title ?? `Clip #${idx + 1}`}</h3>
-                    <p className="text-[11px] font-mono text-[#5C5A78] truncate mt-0.5">{assignment.clips.url}</p>
+                    <p className="text-[11px] font-mono text-[#525252] truncate mt-0.5">{assignment.clips.url}</p>
                   </div>
                   {done
                     ? <span className="shrink-0 text-[11px] bg-[rgba(16,185,129,0.1)] text-emerald-400 border border-[rgba(16,185,129,0.2)] px-2.5 py-1 rounded-lg font-medium whitespace-nowrap">Submitted</span>
-                    : <span className="shrink-0 text-[11px] bg-[rgba(124,58,237,0.1)] text-violet-300 border border-[rgba(124,58,237,0.2)] px-2.5 py-1 rounded-lg font-semibold">+10 LP</span>
+                    : <span className="shrink-0 text-[11px] bg-[rgba(6,182,212,0.1)] text-violet-300 border border-[rgba(6,182,212,0.2)] px-2.5 py-1 rounded-lg font-semibold">+10 LP</span>
                   }
                 </div>
 
@@ -112,8 +112,8 @@ export default function QueuePage() {
                     <div className="grid grid-cols-4 gap-2 mb-4">
                       {['Open clip','Watch fully','Screenshot it','Upload proof'].map((s, i) => (
                         <div key={i} className="text-center">
-                          <div className="w-6 h-6 rounded-full bg-[#17172A] border border-[rgba(255,255,255,0.07)] text-[10px] font-bold text-[#5C5A78] flex items-center justify-center mx-auto mb-1">{i+1}</div>
-                          <p className="text-[10px] text-[#5C5A78] leading-tight">{s}</p>
+                          <div className="w-6 h-6 rounded-full bg-[#17172A] border border-[rgba(255,255,255,0.07)] text-[10px] font-bold text-[#525252] flex items-center justify-center mx-auto mb-1">{i+1}</div>
+                          <p className="text-[10px] text-[#525252] leading-tight">{s}</p>
                         </div>
                       ))}
                     </div>
@@ -138,7 +138,7 @@ export default function QueuePage() {
             <div className="text-center py-7 bg-[rgba(16,185,129,0.05)] border border-[rgba(16,185,129,0.15)] rounded-2xl">
               <CheckCircle2 className="h-8 w-8 text-emerald-400 mx-auto mb-2" />
               <p className="font-semibold text-emerald-400 text-sm mb-1">All reviews submitted</p>
-              <p className="text-[13px] text-[#5C5A78] mb-4">LP will be added once your proofs are approved by an admin.</p>
+              <p className="text-[13px] text-[#525252] mb-4">LP will be added once your proofs are approved by an admin.</p>
               <Button variant="outline" size="sm" onClick={() => { setAssignments([]); setCompletedIds(new Set()); setMessage(''); fetchAssignments() }} loading={assigning}>
                 Get more clips
               </Button>

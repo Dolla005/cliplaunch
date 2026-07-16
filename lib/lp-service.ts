@@ -206,10 +206,19 @@ export async function assignClipsToReviewer(
 
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
 
+  const { data: reviewerProfile } = await supabase
+    .from('profiles')
+    .select('country_selected, timezone, browser_language')
+    .eq('id', reviewerId)
+    .single()
+
   const assignments = clips.map((clip: { id: string }) => ({
     clip_id: clip.id,
     reviewer_id: reviewerId,
     expires_at: expiresAt,
+    reviewer_country: reviewerProfile?.country_selected ?? null,
+    reviewer_timezone: reviewerProfile?.timezone ?? null,
+    reviewer_browser_language: reviewerProfile?.browser_language ?? null,
   }))
 
   const { error: insertErr } = await supabase

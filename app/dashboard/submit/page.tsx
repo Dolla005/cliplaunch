@@ -76,8 +76,8 @@ export default function SubmitClipPage() {
             <CheckCircle2 className="h-7 w-7 text-emerald-400" />
           </div>
           <h2 className="text-xl font-bold mb-2">Clip submitted</h2>
-          <p className="text-[#9896B8] text-sm">10 LP deducted. Your clip is now in the queue.</p>
-          <p className="text-xs text-[#5C5A78] mt-2">Redirecting to your clips...</p>
+          <p className="text-[#9CA3AF] text-sm">10 LP deducted. Your clip is now in the queue.</p>
+          <p className="text-xs text-[#525252] mt-2">Redirecting to your clips...</p>
         </div>
       </div>
     )
@@ -87,37 +87,37 @@ export default function SubmitClipPage() {
     <div className="w-full p-8">
       <div className="mb-8">
         <h1 className="text-[22px] font-bold tracking-tight">Submit a Clip</h1>
-        <p className="text-[#9896B8] text-sm mt-1">Add your clip to the community review queue.</p>
+        <p className="text-[#9CA3AF] text-sm mt-1">Add your clip to the community review queue.</p>
       </div>
 
       {checking ? (
         <div className="flex items-center justify-center py-16">
-          <div className="w-6 h-6 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[#0891B2] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : !canSubmit ? (
         /* ── REVIEW-FIRST GATE ── */
-        <div className="border border-[rgba(124,58,237,0.2)] rounded-2xl overflow-hidden">
-          <div className="bg-[rgba(124,58,237,0.07)] px-6 py-5 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[rgba(124,58,237,0.15)] border border-[rgba(124,58,237,0.25)] flex items-center justify-center shrink-0">
-              <Lock className="h-5 w-5 text-[#A78BFA]" />
+        <div className="border border-[rgba(6,182,212,0.2)] rounded-2xl overflow-hidden">
+          <div className="bg-[rgba(6,182,212,0.07)] px-6 py-5 flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-[rgba(6,182,212,0.15)] border border-[rgba(6,182,212,0.25)] flex items-center justify-center shrink-0">
+              <Lock className="h-5 w-5 text-[#22D3EE]" />
             </div>
             <div>
               <h2 className="font-semibold text-sm mb-1">Complete a review first</h2>
-              <p className="text-[13px] text-[#9896B8] leading-relaxed">
+              <p className="text-[13px] text-[#9CA3AF] leading-relaxed">
                 To keep the ClipLaunch community balanced, you must review at least 3 clips before you can submit your own. This ensures every creator contributes before receiving support.
               </p>
             </div>
           </div>
-          <div className="bg-[#0D0D18] px-6 py-5">
+          <div className="bg-[#0A0A0A] px-6 py-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex-1 p-3.5 rounded-xl bg-[#111120] border border-[rgba(255,255,255,0.06)]">
-                <p className="text-xs text-[#5C5A78] mb-0.5">Your reviews</p>
+              <div className="flex-1 p-3.5 rounded-xl bg-[#111111] border border-[rgba(255,255,255,0.06)]">
+                <p className="text-xs text-[#525252] mb-0.5">Your reviews</p>
                 <p className="text-lg font-bold text-red-400">0 completed</p>
               </div>
-              <div className="text-[#5C5A78] text-xl font-light">→</div>
-              <div className="flex-1 p-3.5 rounded-xl bg-[#111120] border border-[rgba(255,255,255,0.06)]">
-                <p className="text-xs text-[#5C5A78] mb-0.5">Required</p>
-                <p className="text-lg font-bold text-[#EEEDF8]">3 reviews</p>
+              <div className="text-[#525252] text-xl font-light">→</div>
+              <div className="flex-1 p-3.5 rounded-xl bg-[#111111] border border-[rgba(255,255,255,0.06)]">
+                <p className="text-xs text-[#525252] mb-0.5">Required</p>
+                <p className="text-lg font-bold text-[#F0F0F0]">3 reviews</p>
               </div>
             </div>
             <Link href="/dashboard/queue">
@@ -130,17 +130,17 @@ export default function SubmitClipPage() {
         <>
           {/* Cost + balance row */}
           <div className="grid grid-cols-2 gap-3 mb-6">
-            <div className="flex items-center justify-between p-4 rounded-xl bg-[rgba(124,58,237,0.07)] border border-[rgba(124,58,237,0.18)]">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-[rgba(6,182,212,0.07)] border border-[rgba(6,182,212,0.18)]">
               <div>
-                <p className="text-[11px] text-[#5C5A78] uppercase tracking-wider mb-0.5">Submission cost</p>
+                <p className="text-[11px] text-[#525252] uppercase tracking-wider mb-0.5">Submission cost</p>
                 <p className="text-lg font-bold text-violet-300">−{LP_COSTS.CLIP_SUBMISSION} LP</p>
               </div>
-              <Zap className="h-5 w-5 text-[rgba(124,58,237,0.5)]" />
+              <Zap className="h-5 w-5 text-[rgba(6,182,212,0.5)]" />
             </div>
             <div className={cn('flex items-center justify-between p-4 rounded-xl border',
               hasLP ? 'bg-[rgba(16,185,129,0.07)] border-[rgba(16,185,129,0.18)]' : 'bg-[rgba(239,68,68,0.07)] border-[rgba(239,68,68,0.18)]')}>
               <div>
-                <p className="text-[11px] text-[#5C5A78] uppercase tracking-wider mb-0.5">Your balance</p>
+                <p className="text-[11px] text-[#525252] uppercase tracking-wider mb-0.5">Your balance</p>
                 <p className={cn('text-lg font-bold', hasLP ? 'text-emerald-400' : 'text-red-400')}>{lpBalance ?? 0} LP</p>
               </div>
               {hasLP ? <CheckCircle2 className="h-5 w-5 text-emerald-500/40" /> : <AlertCircle className="h-5 w-5 text-red-500/40" />}
@@ -157,14 +157,14 @@ export default function SubmitClipPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Platform */}
             <div>
-              <label className="text-[11px] font-medium text-[#9896B8] uppercase tracking-wider block mb-2">Platform</label>
+              <label className="text-[11px] font-medium text-[#9CA3AF] uppercase tracking-wider block mb-2">Platform</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {PLATFORMS.map(p => (
                   <button key={p.value} type="button" onClick={() => { setPlatform(p.value); setUrl('') }}
                     className={cn('px-3 py-2.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer',
                       platform === p.value
-                        ? 'bg-[rgba(124,58,237,0.12)] border-[rgba(124,58,237,0.4)] text-[#A78BFA]'
-                        : 'bg-transparent border-[rgba(255,255,255,0.07)] text-[#5C5A78] hover:border-[rgba(255,255,255,0.12)] hover:text-[#9896B8]')}>
+                        ? 'bg-[rgba(6,182,212,0.12)] border-[rgba(6,182,212,0.4)] text-[#22D3EE]'
+                        : 'bg-transparent border-[rgba(255,255,255,0.07)] text-[#525252] hover:border-[rgba(255,255,255,0.12)] hover:text-[#9CA3AF]')}>
                     {p.label}
                   </button>
                 ))}
@@ -176,9 +176,9 @@ export default function SubmitClipPage() {
               required hint={`Paste your ${PLATFORM_LABELS[platform]} link here`} />
 
             <div>
-              <label className="text-[11px] font-medium text-[#9896B8] uppercase tracking-wider block mb-1.5">Category</label>
+              <label className="text-[11px] font-medium text-[#9CA3AF] uppercase tracking-wider block mb-1.5">Category</label>
               <select value={category} onChange={e => setCategory(e.target.value)}
-                className="w-full bg-[#111120] border border-[rgba(255,255,255,0.07)] rounded-xl px-3.5 py-2.5 text-sm text-[#EEEDF8] outline-none focus:border-[rgba(124,58,237,0.5)] focus:ring-2 focus:ring-[rgba(124,58,237,0.12)]">
+                className="w-full bg-[#111111] border border-[rgba(255,255,255,0.07)] rounded-xl px-3.5 py-2.5 text-sm text-[#F0F0F0] outline-none focus:border-[rgba(6,182,212,0.5)] focus:ring-2 focus:ring-[rgba(6,182,212,0.12)]">
                 {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
@@ -186,8 +186,8 @@ export default function SubmitClipPage() {
             <Input label="Title (optional)" value={title} onChange={e => setTitle(e.target.value)}
               placeholder="Brief description of your clip" hint="Helps other creators know what to expect" />
 
-            <div className="bg-[#111120] border border-[rgba(255,255,255,0.06)] rounded-xl p-3.5 text-xs text-[#5C5A78] space-y-1.5">
-              <p className="font-medium text-[#9896B8]">Community rules</p>
+            <div className="bg-[#111111] border border-[rgba(255,255,255,0.06)] rounded-xl p-3.5 text-xs text-[#525252] space-y-1.5">
+              <p className="font-medium text-[#9CA3AF]">Community rules</p>
               <p>You will never be assigned your own clip to review</p>
               <p>Proof submissions are checked for duplicates automatically</p>
               <p>Suspicious activity is flagged and reviewed by admins</p>

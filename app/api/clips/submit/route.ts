@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: `Invalid ${platform} URL format` }, { status: 400 })
 
     const { data: profile } = await supabase.from('profiles')
-      .select('lp_balance, reputation_tier, status').eq('id', user.id).single()
+      .select('lp_balance, reputation_tier, status, country_selected').eq('id', user.id).single()
 
     if (!profile) return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
     if (profile.status === 'banned') return NextResponse.json({ error: 'Your account has been suspended' }, { status: 403 })
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     // Insert clip
     const { data: clip, error: insertError } = await supabase.from('clips').insert({
-      user_id: user.id, platform, url, title: title ?? null, category, status: 'active', lp_cost: LP_COSTS.CLIP_SUBMISSION,
+      user_id: user.id, platform, url, title: title ?? null, category, status: 'active', lp_cost: LP_COSTS.CLIP_SUBMISSION, uploader_country: profile.country_selected ?? null,
     }).select().single()
 
     if (insertError) {
